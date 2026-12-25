@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>春天的櫻花</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="game-shell">
+
+    <!-- 標題區 -->
+    <section class="hero">
+
+      <h1>春天的櫻花</h1>
+
+    </section>
+
+    <!-- 固定插畫區 -->
+    <section class="illustration">
+      <img src="images/1.png" alt="故事主視覺插畫">
+    </section>
+
+    <!-- 劇情區 -->
+    <section class="story-card">
+
+      <div id="scene-label" class="scene-label">
+        遊戲開始
+      </div>
+
+      <div id="story-text" class="story-text">
+        <p>
+          準備好開始這段故事了嗎？
+        </p>
+      </div>
+
+      <!-- 選項按鈕 -->
+      <div id="choices" class="choices">
+        <button
+          class="choice-button primary"
+          type="button"
+          data-action="start">
+          開始遊戲
+        </button>
+
+        <button class="choice-button" type="button" data-action="gallery">
+          結局收集進度
+        </button>
+      </div>
+
+    </section>
+
+    <!-- 頁尾 -->
+    <footer>
+      <button id="restart-button" class="text-button" type="button">
+        重新開始
+      </button>
+
+      <button id="reset-progress" type="button">
+        重置遊戲進度
+      </button>
+      
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

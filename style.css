@@ -1,0 +1,260 @@
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --ink: #465463;
+  --muted: #8996a3;
+  --paper: #f5f8fc;
+  --card: #ffffff;
+
+  --pink: #e9a9bf;
+  --pink-dark: #b96f8b;
+  --blue: #b8d8ec;
+  --blue-dark: #759bb8;
+
+  --line: #e5eaf0;
+  --soft-pink: #fcecf2;
+  --soft-blue: #edf6fb;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  background:
+    radial-gradient(
+      circle at 10% 5%,
+      rgba(233, 169, 191, 0.22),
+      transparent 25rem
+    ),
+    radial-gradient(
+      circle at 95% 95%,
+      rgba(184, 216, 236, 0.3),
+      transparent 25rem
+    ),
+    var(--paper);
+
+  color: var(--ink);
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.9;
+  padding: 30px 16px;
+}
+
+.game-shell {
+  width: min(820px, 100%);
+  margin: 0 auto;
+}
+
+/* 頂部 */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 18px;
+}
+
+.brand {
+  font-weight: 800;
+}
+
+.day-label {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 12px;
+  letter-spacing: 0;
+}
+
+/* 標題區 */
+.hero {
+  background: linear-gradient(135deg, #fcebf1, #e9f4fa);
+  color: var(--ink);
+  padding: 30px;
+  border-radius: 22px;
+  margin-bottom: 20px;
+  border: 1px solid #f0e3ea;
+  overflow: hidden;
+}
+
+.hero::after {
+  display: block;
+  text-align: right;
+  color: rgba(185, 111, 139, 0.2);
+  font-size: 3rem;
+  line-height: 0.5;
+}
+
+.eyebrow {
+  color: var(--pink-dark);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  margin: 0 0 8px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  line-height: 1.35;
+}
+
+.subtitle {
+  max-width: 590px;
+  margin: 10px 0 0;
+  color: #8193a4;
+}
+
+/* 固定插畫 */
+.illustration {
+  width: 300px;
+  height: 200px;
+  margin: 0 auto 22px;
+  overflow: hidden;
+}
+
+.illustration img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+}
+
+.illustration.hidden {
+  display: none;
+}
+
+/* 故事卡片 */
+.story-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: clamp(22px, 5vw, 38px);
+  min-height: 340px;
+  box-shadow: 0 10px 28px rgba(100, 125, 150, 0.07);
+}
+
+/* 劇情標籤 */
+.scene-label {
+  display: inline-block;
+  color: var(--pink-dark);
+  background: var(--soft-pink);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+/* 故事文字 */
+.story-text p {
+  margin: 0 0 16px;
+  white-space: pre-line;
+}
+
+.story-text p:last-child {
+  margin-bottom: 0;
+}
+
+/* 角色對話 */
+.dialogue {
+  padding: 12px 16px;
+  background: var(--soft-blue);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 12px 12px 0;
+  margin: 14px 0 !important;
+}
+
+.dialogue strong {
+  color: var(--blue-dark);
+}
+
+/* 選項 */
+.choices {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.choice-button {
+  width: 100%;
+  border: 1px solid #e7dce4;
+  background: #fffafd;
+  color: var(--ink);
+  border-radius: 13px;
+  padding: 14px 17px;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.choice-button:hover {
+  border-color: var(--pink);
+  background: var(--soft-pink);
+  transform: translateY(-2px);
+}
+
+.choice-button.primary {
+  text-align: center;
+  background: var(--pink);
+  border-color: var(--pink);
+  color: white;
+  font-weight: 800;
+}
+
+.choice-button.primary:hover {
+  background: var(--pink-dark);
+}
+
+/* 底部 */
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  padding: 20px 4px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* 電腦版 */
+@media (min-width: 650px) {
+  .choices {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .choice-button.primary:only-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* 手機版 */
+@media (max-width: 480px) {
+  body {
+    padding: 16px 10px;
+  }
+
+  .hero {
+    padding: 23px 18px;
+  }
+
+  .story-card {
+    border-radius: 17px;
+  }
+
+  footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
